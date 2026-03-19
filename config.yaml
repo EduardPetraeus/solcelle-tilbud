@@ -1,0 +1,56 @@
+# Solar Panel Quote Generator — Configuration
+# All prices in DKK. Edit freely.
+
+company:
+  name: "SolEnergi ApS"
+  address: "Solbakken 12, 4000 Roskilde"
+  phone: "+45 12 34 56 78"
+  email: "info@solenergi.dk"
+  cvr: "12345678"
+
+# Panel specifications
+panel:
+  watt_peak: 440            # Wp per panel
+  area_m2: 2.0              # m² per panel (footprint on roof)
+
+# Production factors
+production:
+  kwh_per_kwp: 950          # Danish average annual kWh per kWp installed
+  orientation_factors:
+    S: 1.00
+    SV: 0.95
+    SØ: 0.95
+    V: 0.80
+    Ø: 0.80
+    N: 0.55
+
+# Self-consumption ratios
+self_consumption:
+  without_battery: 0.30
+  with_battery_per_kwh: 0.05  # added per kWh battery capacity (base 0.30)
+  max_with_battery: 0.80
+
+# Electricity prices (DKK)
+prices:
+  electricity_kwh: 2.50     # retail price per kWh
+  spot_surplus_kwh: 0.80    # price for surplus sold back to grid
+
+# System costs (DKK)
+costs:
+  per_kwp: 13000            # panels + inverter + mounting + labor
+  battery_per_kwh: 5000     # battery cost per kWh capacity
+
+# Financial assumptions
+financial:
+  system_lifetime_years: 25
+  annual_degradation: 0.005  # 0.5% panel degradation per year
+  annual_price_increase: 0.02  # 2% electricity price increase per year
+
+# Terms and conditions (shown on PDF footer)
+terms: |
+  Tilbuddet er gældende i 30 dage fra udstedelsesdato.
+  Priser er inkl. moms. Installation udføres af autoriseret installatør.
+  Garanti: 25 år på paneler (lineær ydelsesgaranti), 10 år på inverter.
+  Produktionsestimater er baseret på gennemsnitlige danske solforhold
+  og kan variere afhængigt af lokale forhold, skygge og vejr.
+  Nettomålerordningen forudsættes gældende i beregningsperioden.
